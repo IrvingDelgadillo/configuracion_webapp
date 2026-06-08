@@ -18,7 +18,7 @@ class Calculadora:
     
     def POST(self):
         formulario = web.input()
-        return f"Formulario:"
+        return f"Formulario: {formulario}"
 
 if __name__ == "__main__":
     app.run()
