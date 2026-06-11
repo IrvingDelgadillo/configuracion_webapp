@@ -1,11 +1,10 @@
-import web
+import web 
 
 urls = (
     '/', 'Index',
     '/calculadora', 'Calculadora'
-    )
-
-app = web.application(urls, globals())
+)
+app = web.application(urls, globals()) 
 render = web.template.render('views')
 
 class Index:
@@ -24,13 +23,14 @@ class Calculadora:
         numero_1 = float(formulario['numero_1'])
         numero_2 = float(formulario['numero_2'])
         operacion = formulario.get('operacion')
-        match operacion: 
-            case "suma" : resultado = numero_1 + numero_2
-            case "resta" : resultado = numero_1 - numero_2
-            case "multiplicacion" : resultado = numero_1 * numero_2
-            case "division" : resultado = numero_1 / numero_2
-            case "modulo" : resultado = numero_1 % numero_2
-            case "potencia" : resultado = numero_1 ** numero_2
+        match operacion:
+            case "suma": resultado = numero_1 + numero_2 
+            case "resta": resultado = numero_1 - numero_2
+            case "multiplicacion": resultado = numero_1 * numero_2
+            case "division": resultado = numero_1 / numero_2
+            case "modulo": resultado = numero_1 % numero_2
+            case "potencia": resultado = numero_1 ** numero_2
+            case "raiz" : resultado = numero_1 ** 0.5
 
         return render.calculadora(numero_1, numero_2, resultado)
 
