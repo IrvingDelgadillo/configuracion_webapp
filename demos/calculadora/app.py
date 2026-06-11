@@ -14,11 +14,25 @@ class Index:
 
 class Calculadora:
     def GET(self):
-        return render.calculadora()
+        numero_1 = 0.0
+        numero_2 = 0.0
+        resultado = 0.0
+        return render.calculadora(numero_1, numero_2, resultado)
     
     def POST(self):
         formulario = web.input()
-        return f"Formulario: {formulario}"
+        numero_1 = float(formulario['numero_1'])
+        numero_2 = float(formulario['numero_2'])
+        operacion = formulario.get('operacion')
+        match operacion: 
+            case "suma" : resultado = numero_1 + numero_2
+            case "resta" : resultado = numero_1 - numero_2
+            case "multiplicacion" : resultado = numero_1 * numero_2
+            case "division" : resultado = numero_1 / numero_2
+            case "modulo" : resultado = numero_1 % numero_2
+            case "potencia" : resultado = numero_1 ** numero_2
+
+        return render.calculadora(numero_1, numero_2, resultado)
 
 if __name__ == "__main__":
     app.run()
